@@ -12,7 +12,12 @@ await connectDb();
 
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+const corsOptions = {
+  origin: ["http://localhost:5173", "https://kiban-one.vercel.app"],
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 app.get('/api', (req, res) => {
